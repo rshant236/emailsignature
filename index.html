@@ -246,18 +246,18 @@
     var MAX_SCALE = 1;
   
     /* Text layout at 100%, in the 654 x 180 frame. The text is larger than in the Figma file
-       (name 25px instead of 20px, details 17px instead of 14px) so it reads well at the smaller default size. */
+       (name 28px instead of 20px, details 19px instead of 14px) so it reads well at the smaller default size. */
     var TEXT = {
-      x: 245,                      // left edge of the text column (panel 210 + gap 35)
+      x: 240,                      // left edge of the text column (panel 210 + gap 30)
       arcsX: 539,                  // where the arcs start
-      room: 300,                   // width the text can use before it reaches the arcs
-      nameSize: 25, nameLine: 30,
-      bodySize: 17, bodyLine: 21,
-      rowGap: 9,
-      sepGap: 8,                   // space either side of the "|" separator
-      iconColumn: 24,              // icon plus the space before its text
-      emailIcon: { w: 16, h: 15 },
-      webIcon: { w: 15, h: 15 }
+      room: 310,                   // width the text can use before it reaches the arcs
+      nameSize: 28, nameLine: 34,
+      bodySize: 19, bodyLine: 23,
+      rowGap: 10,
+      sepGap: 9,                   // space either side of the "|" separator
+      iconColumn: 27,              // icon plus the space before its text
+      emailIcon: { w: 18, h: 17 },
+      webIcon: { w: 17, h: 17 }
     };
   
     var TABLE = 'cellpadding="0" cellspacing="0" border="0" role="presentation"';
