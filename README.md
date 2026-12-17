@@ -6,15 +6,35 @@ Built from the email signature design in the *Seasia-Printing-Assets* Figma file
 
 | File | Who it's for |
 |---|---|
-| `index.html` | **The signature generator, for employees.** It's the default page, so it opens first when the folder is hosted on a website. Employees type their name, position and email, click **Copy signature**, and paste it into Outlook. It's a single file that works offline, with the images built in. |
-| `Seasia-Signature-Template.htm` | The same signature with the placeholders `[name]`, `[Position]`, `[email-id]`, for filling in by hand or for IT tools. |
-| `images/` | The signature graphics as high-resolution PNGs. You only need these if you decide to host the images online (see below). |
+| `index.html` | **The signature generator, for employees.** It's the default page, so it opens first when the folder is hosted on a website. Employees type their name, position and email, pick a size, click **Copy signature**, and paste it into Outlook. It's a single file that works offline, with the images and font built in. |
+| `Seasia-Signature-Template.htm` | The signature with the placeholders `[name]`, `[Position]`, `[email-id]`, for filling in by hand or for IT tools. It uses the Text style at the default 80% size. |
+| `images/` | The signature graphics as high-resolution PNGs. You only need these if you decide to host the Text-style images online (see below). |
+| `fonts/OFL.txt` | The licence for the Urbanist font, which the generator uses to draw the Image style. |
 
 ## Rolling it out
 
 1. Share `index.html` with employees (Teams, SharePoint, email or the intranet), or host this folder on a website and share the link.
-2. Each employee opens it in Chrome or Edge, fills in the 3 fields and clicks **Copy signature**.
+2. Each employee opens it in Chrome or Edge, fills in the 3 fields, adjusts the size if they like, and clicks **Copy signature**.
 3. They paste it into Outlook. The page lists the exact steps for new Outlook / Outlook on the web, classic Outlook for Windows, and Outlook for Mac.
+
+## Styles, dark mode and size
+
+The signature always sits on a white card with a light border. The generator offers two styles:
+
+| Style | What you get | Best for |
+|---|---|---|
+| **Image** (default) | The whole card becomes one picture. Outlook's dark mode recolors text and backgrounds, but it never changes pictures, so the signature looks the same in light and dark mode. Clicking it opens seasiainfotech.com. | Everyone, especially people who use dark mode. |
+| **Text** | Live text on a white card, with a clickable email address. In dark mode, Outlook may turn the text light and the card dark. | People who want selectable text and a clickable email link. |
+
+In the Image style, the email address isn't a separate link, but the picture's alt text includes the name, position, email and website. Mail apps that block pictures show that text, and screen readers read it.
+
+The **Size** slider goes from 60% to 100% in 5% steps. 100% is the size of the Figma design. The default is 80%, which fits Outlook's signature box without scrolling:
+
+| Size | Signature (including the white card) |
+|---|---|
+| 60% | 421 × 132 px |
+| 80% (default) | 562 × 176 px |
+| 100% | 702 × 220 px |
 
 ## Filling in the template by hand
 
@@ -22,18 +42,20 @@ Built from the email signature design in the *Seasia-Printing-Assets* Figma file
 2. Use **Edit → Replace → Replace All** for `[name]`, `[Position]` and `[email-id]`. The email appears twice, once in the visible text and once in the mailto link, and Replace All updates both.
 3. Save the file and open it in Chrome or Edge. Press **Ctrl+A**, then **Ctrl+C**, and paste into Outlook's signature editor.
 
+For the Image style or a different size, use `index.html` instead.
+
 ## Optional: host the images
 
-By default, the images travel inside each email, so there is nothing to set up. If you'd rather keep emails lighter, upload the four files in `images/` to a public web address (for example, a folder on the company website). Then set that address near the bottom of `index.html`:
+By default, the images travel inside each email, so there is nothing to set up. If you'd rather keep Text-style emails lighter, upload the four files in `images/` to a public web address (for example, a folder on the company website). Then set that address near the bottom of `index.html`:
 
 ```js
 var IMAGE_BASE_URL = "https://www.seasiainfotech.com/email-signature/";
 ```
 
-Signatures generated after that change link to the hosted files. Some mail apps ask recipients to "download pictures" before showing hosted images.
+Text-style signatures generated after that change link to the hosted files. Some mail apps ask recipients to "download pictures" before showing hosted images. The Image style always keeps its picture inside the email.
 
 ## Design notes
 
-- **Font:** the text uses Arial. Email apps can't load Urbanist, so without this, recipients would see whatever fallback font their app picks. The logo panel, icons and arcs are images, so the brand look stays the same.
+- **Font:** the Image style is drawn with Urbanist, the font in the Figma design. The Text style uses Arial, because email apps can't load Urbanist and recipients would otherwise see whatever fallback font their app picks. Urbanist is used under the SIL Open Font License (`fonts/OFL.txt`).
 - **Phone number:** the phone row is hidden in the Figma frame, so it isn't included.
-- **Size:** the signature is 654 × 180 px, the same as the Figma frame. Images are exported at 2× (icons at 3×) so they stay sharp on high-resolution screens.
+- **Sharpness:** pictures are drawn at 2× (icons at 3×) so they stay sharp on high-resolution screens.
