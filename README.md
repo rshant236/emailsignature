@@ -28,13 +28,13 @@ The signature always sits on a white card with a light border. The generator off
 
 In the Image style, the email address isn't a separate link, but the picture's alt text includes the name, position, email and website. Mail apps that block pictures show that text, and screen readers read it.
 
-The **Size** slider goes from 60% to 100% in 5% steps. 100% is the size of the Figma design. The default is 80%, which fits Outlook's signature box without scrolling:
+The **Size** slider goes from 60% to 100% in 5% steps. Everything stays readable at every size, including the logo's tagline. The default is 80%, which fits a typical Outlook signature box:
 
 | Size | Signature (including the white card) |
 |---|---|
-| 60% | 421 × 132 px |
-| 80% (default) | 562 × 176 px |
-| 100% | 702 × 220 px |
+| 60% | 471 × 132 px |
+| 80% (default) | 628 × 176 px |
+| 100% | 785 × 220 px |
 
 ## Filling in the template by hand
 
@@ -57,7 +57,8 @@ Text-style signatures generated after that change link to the hosted files. Some
 ## Design notes
 
 - **Text size:** the text is larger than in the Figma file (at 100%, the name is 28px instead of 20px and the details are 19px instead of 14px), so it stays easy to read at the smaller default size. At 80%, that's a 22.4px name and 15.2px details. A long title or email shrinks the three detail lines together so they stay the same size.
-- **Logo:** the logo is about 12% bigger than in the Figma file (190px wide instead of 169px at 100%, or 152px at 80%). The logo panel is 226px wide instead of 210px to fit it.
+- **Logo:** the logo is 1.6× its size in the Figma file (271px wide instead of 169px at 100%; 217px at 80%, 163px at 60%), so its tagline "Engineer. Accelerate. Assure" stays readable at every size. The logo panel is 303px wide instead of 210px to fit it, and the card is wider to match, so the text doesn't have to shrink.
+- **Arcs:** the two decorative arcs on the right are 65% of their Figma size, centred vertically and set close to the card's right edge, which leaves more room for long titles and emails.
 - **Font:** the Image style is drawn with Urbanist, the font in the Figma design. The Text style uses Arial, because email apps can't load Urbanist and recipients would otherwise see whatever fallback font their app picks. Urbanist is used under the SIL Open Font License (`fonts/OFL.txt`).
 - **Phone number:** the phone row is hidden in the Figma frame, so it isn't included.
 - **Sharpness:** pictures are drawn at 2× (icons at 3×) so they stay sharp on high-resolution screens.
