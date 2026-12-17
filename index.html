@@ -243,22 +243,22 @@
     var MIN_SCALE = 0.6;
     var MAX_SCALE = 1;
   
-    /* Layout at 100%. The text and logo are larger than in the Figma file (name 28px instead of 20px,
-       details 19px instead of 14px, logo 1.6x: 271px wide instead of 169px) so they stay readable at
+    /* Layout at 100%. The text and logo are larger than in the Figma file (name 30px instead of 20px,
+       details 21px instead of 14px, logo 1.6x: 271px wide instead of 169px) so they stay readable at
        every size down to 60%, the logo's tagline included. */
     var TEXT = {
       panelW: 303,                 // logo panel width (210 in Figma; wider for the bigger logo)
       x: 333,                      // left edge of the text column (panel 303 + gap 30)
       arcsX: 663,                  // where the arcs strip starts
       arcsW: 86,                   // arcs strip width (the arcs are 0.65x their Figma size, to leave room for text)
-      room: 326,                   // width the text can use before it reaches the arcs
-      nameSize: 28, nameLine: 34,
-      bodySize: 19, bodyLine: 23,
+      room: 336,                   // width the text can use: up to just before the tip of the first arc
+      nameSize: 30, nameLine: 36,
+      bodySize: 21, bodyLine: 25,
       rowGap: 10,
-      sepGap: 9,                   // space either side of the "|" separator
-      iconColumn: 27,              // icon plus the space before its text
-      emailIcon: { w: 18, h: 17 },
-      webIcon: { w: 17, h: 17 }
+      sepGap: 10,                  // space either side of the "|" separator
+      iconColumn: 30,              // icon plus the space before its text
+      emailIcon: { w: 20, h: 19 },
+      webIcon: { w: 19, h: 19 }
     };
   
     /* The signature frame (logo panel, text, arcs) and the white card around it, at 100%.
