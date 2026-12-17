@@ -56,6 +56,7 @@ Text-style signatures generated after that change link to the hosted files. Some
 
 ## Design notes
 
+- **Text size:** the text is larger than in the Figma file (at 100%, the name is 25px instead of 20px and the details are 17px instead of 14px), so it stays easy to read at the smaller default size. At 80%, that's a 20px name and 13.6px details. A long title or email shrinks the three detail lines together so they stay the same size.
 - **Font:** the Image style is drawn with Urbanist, the font in the Figma design. The Text style uses Arial, because email apps can't load Urbanist and recipients would otherwise see whatever fallback font their app picks. Urbanist is used under the SIL Open Font License (`fonts/OFL.txt`).
 - **Phone number:** the phone row is hidden in the Figma frame, so it isn't included.
 - **Sharpness:** pictures are drawn at 2× (icons at 3×) so they stay sharp on high-resolution screens.

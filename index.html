@@ -245,6 +245,21 @@
     var MIN_SCALE = 0.6;
     var MAX_SCALE = 1;
   
+    /* Text layout at 100%, in the 654 x 180 frame. The text is larger than in the Figma file
+       (name 25px instead of 20px, details 17px instead of 14px) so it reads well at the smaller default size. */
+    var TEXT = {
+      x: 245,                      // left edge of the text column (panel 210 + gap 35)
+      arcsX: 539,                  // where the arcs start
+      room: 300,                   // width the text can use before it reaches the arcs
+      nameSize: 25, nameLine: 30,
+      bodySize: 17, bodyLine: 21,
+      rowGap: 9,
+      sepGap: 8,                   // space either side of the "|" separator
+      iconColumn: 24,              // icon plus the space before its text
+      emailIcon: { w: 16, h: 15 },
+      webIcon: { w: 15, h: 15 }
+    };
+  
     var TABLE = 'cellpadding="0" cellspacing="0" border="0" role="presentation"';
     var TABLE_CSS = "border-collapse:collapse;border-spacing:0;mso-table-lspace:0pt;mso-table-rspace:0pt;";
     var IMG_CELL = "padding:0;font-size:0;line-height:0;mso-line-height-rule:exactly;";
@@ -297,19 +312,19 @@
       var position = esc(d.position);
       var email = esc(d.email);
   
-      var panelW = n(210), cardInnerH = n(180), gap = n(45), colW = n(284), arcsW = n(115);
+      var panelW = n(210), cardInnerH = n(180), gap = n(TEXT.x - 210), colW = n(TEXT.arcsX - TEXT.x), arcsW = n(115);
       var innerW = panelW + gap + colW + arcsW;
-      var rowGap = n(8);
-      var nameStyle = "font-family:" + FONT + ";font-size:" + f(20) + "px;line-height:" + n(24) +
+      var rowGap = n(TEXT.rowGap);
+      var nameStyle = "font-family:" + FONT + ";font-size:" + f(TEXT.nameSize) + "px;line-height:" + n(TEXT.nameLine) +
         "px;font-weight:bold;color:#0f172a;mso-line-height-rule:exactly;";
-      var lineStyle = "font-family:" + FONT + ";font-size:" + f(14) + "px;line-height:" + n(17) +
+      var lineStyle = "font-family:" + FONT + ";font-size:" + f(TEXT.bodySize) + "px;line-height:" + n(TEXT.bodyLine) +
         "px;color:#475569;mso-line-height-rule:exactly;";
   
-      function contactRow(iconSrc, iconW, iconH, inner) {
-        var cellW = n(iconW + 7);
+      function contactRow(iconSrc, icon, inner) {
+        var cellW = n(TEXT.iconColumn);
         return '<table ' + TABLE + ' style="' + TABLE_CSS + '"><tr>' +
           '<td width="' + cellW + '" valign="middle" style="width:' + cellW + "px;" + IMG_CELL + '">' +
-          img(iconSrc, n(iconW), n(iconH), "") + "</td>" +
+          img(iconSrc, n(icon.w), n(icon.h), "") + "</td>" +
           '<td valign="middle" style="padding:0;white-space:nowrap;' + lineStyle + '">' + inner + "</td>" +
           "</tr></table>";
       }
@@ -336,11 +351,11 @@
             '<span style="color:#94a3b8;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>' +
             '<span style="font-weight:bold;color:#337bff;">' + COMPANY + "</span></td></tr>\n" +
           '<tr><td style="padding:0 0 ' + rowGap + 'px 0;">' +
-            contactRow(images.iconEmail, 13, 12,
+            contactRow(images.iconEmail, TEXT.emailIcon,
               '<a href="mailto:' + email + '" style="color:#475569;text-decoration:none;">' + email + "</a>") +
           "</td></tr>\n" +
           '<tr><td style="padding:0;">' +
-            contactRow(images.iconWeb, 12, 12,
+            contactRow(images.iconWeb, TEXT.webIcon,
               '<a href="' + SITE_URL + '" target="_blank" style="color:#337bff;text-decoration:none;">' + SITE_LABEL + "</a>") +
           "</td></tr>\n" +
           "</table>\n" +
@@ -361,6 +376,7 @@
   
     return {
       CARD: CARD,
+      TEXT: TEXT,
       COMPANY: COMPANY,
       SITE_LABEL: SITE_LABEL,
       DEFAULT_SCALE: DEFAULT_SCALE,
@@ -517,10 +533,10 @@
   }
 
   // Shrink factor for a line of text. It stays clear of the arcs when it can; a very long name or email
-  // may run over the faint arcs (up to 104px further) rather than shrink below 75%.
+  // may run over the faint arcs (up to 80px further) rather than shrink below 75%.
   function fit(width, room) {
     if (width <= room) return 1;
-    return Math.max(room / width, Math.min(0.75, (room + 104) / width));
+    return Math.max(room / width, Math.min(0.75, (room + 80) / width));
   }
 
   // Draws one line of text vertically centred in a box, the way Figma lays out "auto" line height.
@@ -555,35 +571,48 @@
     ctx.stroke();
 
     // The signature itself, in the Figma frame's coordinates (654 x 180)
+    var T = SeasiaSignature.TEXT;
     ctx.translate(C.padX, C.padY);
     ctx.drawImage(assets.panel, 0, 0, 210, 180);
-    ctx.drawImage(assets.arcs, 539, 0, 115, 180);
+    ctx.drawImage(assets.arcs, T.arcsX, 0, 115, 180);
 
-    var X = 255.11;
-    var MAX = 276;
-    var GAP = 6.663;
-    var k;
+    // Text block, centred vertically: name, then position | company, email, website
+    var X = T.x;
+    var contactX = X + T.iconColumn;
+    var yName = (180 - (T.nameLine + 3 * (T.rowGap + T.bodyLine))) / 2;
+    var yPosition = yName + T.nameLine + T.rowGap;
+    var yEmail = yPosition + T.bodyLine + T.rowGap;
+    var yWeb = yEmail + T.bodyLine + T.rowGap;
 
-    k = fit(widthOf(ctx, v.name, 700, 19.989), MAX);
-    drawLine(ctx, v.name, X, 40, 24, 700, 19.989 * k, "#0f172a");
+    var kName = fit(widthOf(ctx, v.name, 700, T.nameSize), T.room);
+    drawLine(ctx, v.name, X, yName, T.nameLine, 700, T.nameSize * kName, "#0f172a");
 
-    var wPosition = widthOf(ctx, v.position, 400, 14);
-    var wBar = widthOf(ctx, "|", 400, 14.437);
-    var wCompany = widthOf(ctx, SeasiaSignature.COMPANY, 700, 14);
-    k = fit(wPosition + GAP + wBar + GAP + wCompany, MAX);
+    // The three detail lines share one size, so a long title or email shrinks them together.
+    var size = T.bodySize;
+    var wPosition = widthOf(ctx, v.position, 400, size);
+    var wBar = widthOf(ctx, "|", 400, size);
+    var wCompany = widthOf(ctx, SeasiaSignature.COMPANY, 700, size);
+    var wEmail = widthOf(ctx, v.email, 400, size);
+    var wWeb = widthOf(ctx, SeasiaSignature.SITE_LABEL, 500, size);
+    var k = Math.min(
+      fit(wPosition + T.sepGap + wBar + T.sepGap + wCompany, T.room),
+      fit(wEmail, T.room - T.iconColumn),
+      fit(wWeb, T.room - T.iconColumn));
+    var px = size * k;
+
     var x = X;
-    drawLine(ctx, v.position, x, 73, 17, 400, 14 * k, "#475569");
-    x += (wPosition + GAP) * k;
-    drawLine(ctx, "|", x, 72, 19, 400, 14.437 * k, "#94a3b8");
-    x += (wBar + GAP) * k;
-    drawLine(ctx, SeasiaSignature.COMPANY, x, 73, 17, 700, 14 * k, "#337bff");
+    drawLine(ctx, v.position, x, yPosition, T.bodyLine, 400, px, "#475569");
+    x += (wPosition + T.sepGap) * k;
+    drawLine(ctx, "|", x, yPosition, T.bodyLine, 400, px, "#94a3b8");
+    x += (wBar + T.sepGap) * k;
+    drawLine(ctx, SeasiaSignature.COMPANY, x, yPosition, T.bodyLine, 700, px, "#337bff");
 
-    ctx.drawImage(assets.iconEmail, X, 101.5, 13, 12);
-    k = fit(widthOf(ctx, v.email, 400, 14), MAX - 19.663);
-    drawLine(ctx, v.email, X + 19.663, 99, 17, 400, 14 * k, "#475569");
+    ctx.drawImage(assets.iconEmail, X, yEmail + (T.bodyLine - T.emailIcon.h) / 2, T.emailIcon.w, T.emailIcon.h);
+    drawLine(ctx, v.email, contactX, yEmail, T.bodyLine, 400, px, "#475569");
 
-    ctx.drawImage(assets.iconWeb, X, 126.5, 12, 12);
-    drawLine(ctx, SeasiaSignature.SITE_LABEL, X + 18.663, 124, 17, 500, 14, "#337bff");
+    ctx.drawImage(assets.iconWeb, X + (T.emailIcon.w - T.webIcon.w) / 2, yWeb + (T.bodyLine - T.webIcon.h) / 2,
+      T.webIcon.w, T.webIcon.h);
+    drawLine(ctx, SeasiaSignature.SITE_LABEL, contactX, yWeb, T.bodyLine, 500, px, "#337bff");
 
     return { src: canvas.toDataURL("image/png"), width: dims.width, height: dims.height };
   }
