@@ -15,7 +15,7 @@ Built from the email signature design in the *Seasia-Printing-Assets* Figma file
 
 1. Share `index.html` with employees (Teams, SharePoint, email or the intranet), or host this folder on a website and share the link.
 2. Each employee opens it in Chrome or Edge, fills in the 3 fields, adjusts the size if they like, and clicks **Copy signature**.
-3. They paste it into Outlook. The page lists the exact steps for new Outlook / Outlook on the web, classic Outlook for Windows, and Outlook for Mac.
+3. They paste it into Outlook. The page's guidelines, under the preview, have the exact steps for new Outlook / Outlook on the web, classic Outlook for Windows, and Outlook for Mac, one tab each. Mac users see the Mac steps first.
 
 ## Styles, dark mode and size
 

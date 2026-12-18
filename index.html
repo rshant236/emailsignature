@@ -21,7 +21,9 @@
   .top h1 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
   .top p { margin: 4px 0 0; color: var(--slate); }
 
-  .layout { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  /* Two columns that end on the same line: details on the left; preview and guidelines stacked on the right. */
+  .layout { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+  .side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
   .card h2 { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
   .card h2 .meta { margin-left: auto; font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -61,26 +63,44 @@
   .status.err { display: block; background: var(--err-bg); color: var(--err); }
 
   .preview-wrap { overflow: hidden; border-radius: 12px; background: var(--stage); }
-  .preview-wrap iframe { display: block; border: 0; width: 602px; height: 216px; transform-origin: 0 0; }
+  .preview-wrap iframe { display: block; margin: 0 auto; border: 0; width: 602px; height: 216px; transform-origin: 0 0; }
   .note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
   code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; background: var(--tint); color: var(--slate); padding: 1px 5px; border-radius: 5px; }
 
-  .how { margin-top: 24px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .col { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 8px; }
-  .col h3 { margin: 0 0 10px; font-size: 15px; }
-  .col ol { margin: 0; padding-left: 20px; color: var(--slate); font-size: 14px; }
-  .col li { margin-bottom: 8px; }
-  .col b { color: var(--ink); font-weight: 600; }
+  /* Guidelines: one Outlook version at a time, picked with tabs styled like the Style switch. */
+  .guide { flex: 1 1 auto; }
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--field); border-radius: 12px; background: #f8fafc; }
+  .tabs button { height: auto; padding: 7px 10px; border: 0; border-radius: 9px; background: none; color: var(--slate); font-size: 14px; line-height: 1.35; transition: background 0.15s, box-shadow 0.15s, color 0.15s; }
+  .tabs button small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--line); }
+  .tabs button:focus-visible { outline-offset: 1px; }
+  .panel { margin-top: 18px; border-radius: 8px; }
+  .panel:focus-visible { outline: 3px solid rgba(51, 123, 255, 0.35); outline-offset: 4px; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; color: var(--slate); font-size: 14px; }
+  .steps li { position: relative; padding-left: 34px; counter-increment: step; }
+  .steps li + li { margin-top: 10px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+  .steps b, .tips b { color: var(--ink); font-weight: 600; }
   kbd { font-family: inherit; font-size: 12.5px; padding: 0 6px; border: 1px solid var(--field); border-bottom-width: 2px; border-radius: 5px; background: #f8fafc; color: var(--ink); }
-  .tips { margin: 18px 0 0; padding: 0; list-style: none; color: var(--slate); font-size: 14px; }
-  .tips li { position: relative; padding-left: 16px; margin-bottom: 6px; }
-  .tips li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+  .tips { margin: 18px 0 0; padding: 12px 16px; list-style: none; border-radius: 10px; background: var(--tint); color: var(--slate); font-size: 13.5px; }
+  .tips li { position: relative; padding-left: 16px; }
+  .tips li + li { margin-top: 4px; }
+  .tips li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
 
+  /* Wide screens: tips sit beside the steps, so the right column ends level with the details card. */
+  @media (min-width: 1200px) {
+    .guide-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
+    .guide-body > .tabs, .guide-body > .panel { grid-column: 1; }
+    .guide-body > .tips { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0; }
+    .guide-body .steps li + li { margin-top: 14px; }
+  }
   @media (max-width: 1040px) {
-    .layout, .cols { grid-template-columns: minmax(0, 1fr); }
+    .layout { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
+    .tabs button { padding: 8px 4px; }
+    .tabs button small { display: none; }
     .page { padding: 24px 16px 48px; }
     .top { flex-wrap: wrap; gap: 14px; }
     .top .rule { display: none; }
@@ -171,53 +191,57 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="card" aria-labelledby="h-preview">
-      <h2 id="h-preview"><span class="num">2</span>Preview<span id="preview-meta" class="meta"></span></h2>
-      <div class="preview-wrap"><iframe id="preview" title="Signature preview"></iframe></div>
-      <p class="note">Empty fields show the placeholders <code>[name]</code> <code>[Position]</code> <code>[email-id]</code>.</p>
-    </section>
-  </div>
+    <div class="side">
+      <section class="card" aria-labelledby="h-preview">
+        <h2 id="h-preview"><span class="num">2</span>Preview<span id="preview-meta" class="meta"></span></h2>
+        <div class="preview-wrap"><iframe id="preview" title="Signature preview"></iframe></div>
+        <p class="note">Empty fields show the placeholders <code>[name]</code> <code>[Position]</code> <code>[email-id]</code>.</p>
+      </section>
 
-  <section class="card how" aria-labelledby="h-how">
-    <h2 id="h-how"><span class="num">3</span>Guidelines for using your signature</h2>
-    <div class="cols">
-      <div class="col">
-        <h3>New Outlook &amp; Outlook on the web</h3>
-        <ol>
-          <li>Open <b>Settings</b> (gear icon) → <b>Accounts</b> → <b>Signatures</b>.</li>
-          <li>Click <b>+ New signature</b> and name it <b>Seasia</b>.</li>
-          <li>Click in the signature box and press <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
-          <li>Under <b>Select default signatures</b>, choose <b>Seasia</b> for new messages and for replies/forwards.</li>
-          <li>Click <b>Save</b>.</li>
-        </ol>
-      </div>
-      <div class="col">
-        <h3>Classic Outlook for Windows</h3>
-        <ol>
-          <li>Go to <b>File</b> → <b>Options</b> → <b>Mail</b> → <b>Signatures…</b></li>
-          <li>Click <b>New</b>, type <b>Seasia</b>, and click <b>OK</b>.</li>
-          <li>Click in the <b>Edit signature</b> box and press <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
-          <li>On the right, set <b>New messages</b> and <b>Replies/forwards</b> to <b>Seasia</b>.</li>
-          <li>Click <b>OK</b>.</li>
-        </ol>
-      </div>
-      <div class="col">
-        <h3>Outlook for Mac</h3>
-        <ol>
-          <li>Go to <b>Outlook</b> → <b>Settings</b> → <b>Signatures</b>.</li>
-          <li>Click <b>+</b> and name it <b>Seasia</b>.</li>
-          <li>Click in the editor and press <kbd>⌘</kbd> + <kbd>V</kbd>.</li>
-          <li>Choose <b>Seasia</b> as the default for new messages and for replies/forwards.</li>
-          <li>Close the window to save.</li>
-        </ol>
-      </div>
+      <section class="card guide" aria-labelledby="h-how">
+        <h2 id="h-how"><span class="num">3</span>Guidelines for using your signature</h2>
+        <div class="guide-body">
+          <div class="tabs" role="tablist" aria-label="Outlook version">
+            <button id="tab-new" type="button" role="tab" aria-selected="true" aria-controls="steps-new">New Outlook<small>Windows &amp; web</small></button>
+            <button id="tab-classic" type="button" role="tab" aria-selected="false" aria-controls="steps-classic" tabindex="-1">Classic Outlook<small>Windows</small></button>
+            <button id="tab-mac" type="button" role="tab" aria-selected="false" aria-controls="steps-mac" tabindex="-1">Outlook for Mac<small>macOS</small></button>
+          </div>
+          <div id="steps-new" class="panel" role="tabpanel" aria-labelledby="tab-new" tabindex="0">
+            <ol class="steps">
+              <li>Open <b>Settings</b> (gear icon) → <b>Accounts</b> → <b>Signatures</b>.</li>
+              <li>Click <b>+ New signature</b> and name it <b>Seasia</b>.</li>
+              <li>Click in the signature box and press <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+              <li>Under <b>Select default signatures</b>, choose <b>Seasia</b> for new messages and for replies/forwards.</li>
+              <li>Click <b>Save</b>.</li>
+            </ol>
+          </div>
+          <div id="steps-classic" class="panel" role="tabpanel" aria-labelledby="tab-classic" tabindex="0" hidden>
+            <ol class="steps">
+              <li>Go to <b>File</b> → <b>Options</b> → <b>Mail</b> → <b>Signatures…</b></li>
+              <li>Click <b>New</b>, type <b>Seasia</b>, and click <b>OK</b>.</li>
+              <li>Click in the <b>Edit signature</b> box and press <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+              <li>On the right, set <b>New messages</b> and <b>Replies/forwards</b> to <b>Seasia</b>.</li>
+              <li>Click <b>OK</b>.</li>
+            </ol>
+          </div>
+          <div id="steps-mac" class="panel" role="tabpanel" aria-labelledby="tab-mac" tabindex="0" hidden>
+            <ol class="steps">
+              <li>Go to <b>Outlook</b> → <b>Settings</b> → <b>Signatures</b>.</li>
+              <li>Click <b>+</b> and name it <b>Seasia</b>.</li>
+              <li>Click in the editor and press <kbd>⌘</kbd> + <kbd>V</kbd>.</li>
+              <li>Choose <b>Seasia</b> as the default for new messages and for replies/forwards.</li>
+              <li>Close the window to save.</li>
+            </ol>
+          </div>
+          <ul class="tips">
+            <li>Open this page in <b>Chrome</b> or <b>Edge</b> for the cleanest copy.</li>
+            <li>Using dark mode? Pick the <b>Image</b> style. Outlook recolors text in dark mode, but it never changes pictures, so the white card stays white.</li>
+            <li>Need a change later? Update your details here and copy again, instead of editing inside Outlook.</li>
+          </ul>
+        </div>
+      </section>
     </div>
-    <ul class="tips">
-      <li>Open this page in <b>Chrome</b> or <b>Edge</b> for the cleanest copy.</li>
-      <li>Using dark mode? Pick the <b>Image</b> style. Outlook recolors text in dark mode, but it never changes pictures, so the white card stays white.</li>
-      <li>Need a change later? Update your details here and copy again, instead of editing inside Outlook.</li>
-    </ul>
-  </section>
+  </div>
 </main>
 
 <script>
@@ -439,6 +463,9 @@
   };
   var PIXEL_RATIO = 2;      // draw images at 2x so they stay sharp on high-resolution screens
   var STAGE_PADDING = 20;   // space around the card in the preview
+  // Mac users get the Mac guidelines first and the ⌘ shortcut in messages.
+  var IS_MAC = /mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "");
+  var PASTE_KEYS = IS_MAC ? "⌘ + V" : "Ctrl + V";
 
   var fields = {
     name: document.getElementById("f-name"),
@@ -787,7 +814,7 @@
     var sig = finalSignature();
     if (!sig) return;
     copyToClipboard(sig.html, SeasiaSignature.plain(sig.v))
-      .then(function () { setStatus("ok", "Copied! Now open your Outlook signature settings and paste it (Ctrl + V)."); })
+      .then(function () { setStatus("ok", "Copied! Now open your Outlook signature settings and paste it (" + PASTE_KEYS + ")."); })
       .catch(copyFailed);
   });
 
@@ -828,6 +855,29 @@
   Array.prototype.forEach.call(document.querySelectorAll('input[name="style"]'), function (radio) {
     radio.addEventListener("change", function () { clearStatus(); renderPreview(); });
   });
+
+  /* ---------- guidelines tabs (arrow keys, Home and End move between them) ---------- */
+
+  var guideTabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  function selectTab(tab, focus) {
+    guideTabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  guideTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: guideTabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      selectTab(guideTabs[(to + guideTabs.length) % guideTabs.length], true);
+    });
+  });
+  if (IS_MAC) selectTab(document.getElementById("tab-mac"));
 
   updateLabels();
   renderPreview();
