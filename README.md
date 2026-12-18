@@ -7,7 +7,7 @@ Built from the email signature design in the *Seasia-Printing-Assets* Figma file
 | File | Who it's for |
 |---|---|
 | `index.html` | **The signature generator, for employees.** It's the default page, so it opens first when the folder is hosted on a website. Employees type their name, position and email, pick a size, click **Copy signature**, and paste it into Outlook. It's a single file that works offline, with the images and font built in. |
-| `Seasia-Signature-Template.htm` | The signature with the placeholders `[name]`, `[Position]`, `[email-id]`, for filling in by hand or for IT tools. It uses the Text style at the default 80% size. |
+| `Seasia-Signature-Template.htm` | The signature with the placeholders `[name]`, `[Position]`, `[email-id]`, for filling in by hand or for IT tools. It uses the Text style at the default 65% size. |
 | `images/` | The signature graphics as high-resolution PNGs. You only need these if you decide to host the Text-style images online (see below). |
 | `fonts/OFL.txt` | The licence for the Urbanist font, which the generator uses to draw the Image style. |
 
@@ -28,12 +28,13 @@ The signature always sits on a white card with a light border. The generator off
 
 In the Image style, the email address isn't a separate link, but the picture's alt text includes the name, position, email and website. Mail apps that block pictures show that text, and screen readers read it.
 
-The **Size** slider goes from 60% to 100% in 5% steps. Everything stays readable at every size, including the logo's tagline. The default is 80%, which fits a typical Outlook signature box:
+The **Size** slider goes from 60% to 100% in 5% steps. Everything stays readable at every size, including the logo's tagline. The default is 65%, which fits a typical Outlook signature box:
 
 | Size | Signature (including the white card) |
 |---|---|
 | 60% | 471 × 132 px |
-| 80% (default) | 628 × 176 px |
+| 65% (default) | 510 × 143 px |
+| 80% | 628 × 176 px |
 | 100% | 785 × 220 px |
 
 ## Filling in the template by hand
@@ -56,8 +57,8 @@ Text-style signatures generated after that change link to the hosted files. Some
 
 ## Design notes
 
-- **Text size:** the text is larger than in the Figma file (at 100%, the name is 30px instead of 20px and the details are 21px instead of 14px), so it stays easy to read at the smaller default size. At 80%, that's a 24px name and 16.8px details. A long title or email shrinks the three detail lines together so they stay the same size.
-- **Logo:** the logo is 1.6× its size in the Figma file (271px wide instead of 169px at 100%; 217px at 80%, 163px at 60%), so its tagline "Engineer. Accelerate. Assure" stays readable at every size. The logo panel is 303px wide instead of 210px to fit it, and the card is wider to match, so the text doesn't have to shrink.
+- **Text size:** the text is larger than in the Figma file (at 100%, the name is 30px instead of 20px and the details are 21px instead of 14px), so it stays easy to read at the smaller default size. At the default 65%, that's a 19.5px name and 13.65px details. A long title or email shrinks the three detail lines together so they stay the same size.
+- **Logo:** the logo is 1.6× its size in the Figma file (271px wide instead of 169px at 100%; 176px at the default 65%, 163px at 60%), so its tagline "Engineer. Accelerate. Assure" stays readable at every size. The logo panel is 303px wide instead of 210px to fit it, and the card is wider to match, so the text doesn't have to shrink.
 - **Arcs:** the two decorative arcs on the right are 65% of their Figma size, centred vertically and set close to the card's right edge, which leaves more room for long titles and emails.
 - **Font:** the Image style is drawn with Urbanist, the font in the Figma design. The Text style uses Arial, because email apps can't load Urbanist and recipients would otherwise see whatever fallback font their app picks. Urbanist is used under the SIL Open Font License (`fonts/OFL.txt`).
 - **Phone number:** the phone row is hidden in the Figma frame, so it isn't included.
